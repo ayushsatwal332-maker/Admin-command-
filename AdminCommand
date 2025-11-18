@@ -1,0 +1,10 @@
+local bannedPlayers = {
+    ["ToxicGuy"] = true,
+    ["HackerNoob"] = true
+}
+
+game.Players.PlayerAdded:Connect(function(player)
+    if bannedPlayers[player.Name] then
+        player:Kick("You are banned from this game.")
+    end
+end)
